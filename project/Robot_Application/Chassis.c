@@ -65,7 +65,7 @@ void Chassis_Task(void const * argument)
             float c = cosf(th), s = sinf(th);
             float Vx_f = Vx_c, Vy_f = Vy_c;       
             /*旋转矩阵(由摇杆给出的再世界坐标系上的速度方向，旋转对应到车体应当有的速度)*/            
-            Vx_c =  c * Vx_f - s * Vy_f;                     //世界坐标系 → 车体系：R(−θ)
+            Vx_c =  c * Vx_f - s * Vy_f;                     
             Vy_c =  s * Vx_f + c * Vy_f;
         
 
