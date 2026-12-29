@@ -1,0 +1,36 @@
+# ============================================================
+# STM32G474 云台/底盘工程 .gitignore
+# 规则来源：只保留“能重新生成”的源码、配置与工程文件；
+# 编译产物、IDE 本机设置、采集数据一律不入库。
+# ============================================================
+
+# ---------- Keil MDK 编译产物（可随时 Rebuild 重新生成）----------
+MDK-ARM/quanxianglun/
+MDK-ARM/DebugConfig/
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.lnp
+*.dep
+*.iex
+*.build_log.htm
+*.bak
+
+# ---------- IDE / 本机用户配置（每台机器不同）----------
+*.uvguix.*
+MDK-ARM/.vscode/
+# *.uvoptx              # 需要保留调试器个人设置时可取消注释
+
+# ---------- 探针采集与日志（数据文件，不入库）----------
+*.csv
+*.log
+
+# ---------- 可选：CubeMX 附带但本工程未引用的 CMSIS-DSP/NN 库（约 45 MB）----------
+# quanxianglun.uvprojx 的 IncludePath 未包含它们，忽略后不影响编译
+Drivers/CMSIS/DSP/
+Drivers/CMSIS/NN/
